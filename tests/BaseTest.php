@@ -2,11 +2,12 @@
 
 namespace Coreplex\Navigator\Tests;
 
+use Coreplex\Core\Renderer\Native;
 use Coreplex\Navigator\Navigator;
 use Coreplex\Navigator\Store\ArrayStore;
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
-class BaseTest extends PHPUnit_Framework_TestCase
+abstract class BaseTest extends TestCase
 {
     public function navigator()
     {
@@ -20,7 +21,7 @@ class BaseTest extends PHPUnit_Framework_TestCase
 
     protected function renderer()
     {
-        return new \Coreplex\Core\Renderer\Native();
+        return new Native;
     }
 
     public function config()
@@ -41,8 +42,8 @@ class BaseTest extends PHPUnit_Framework_TestCase
                         'items' => [
                             [
                                 'title' => 'Test',
-                            ]
-                        ]
+                            ],
+                        ],
                     ],
                 ],
 
@@ -97,17 +98,12 @@ class BaseTest extends PHPUnit_Framework_TestCase
                     'items' => [
                         [
                             'title' => 'Test',
-                        ]
-                    ]
+                        ],
+                    ],
                 ],
             ],
 
             'sidebar' => 'Coreplex\Navigator\Tests\Sidebar',
         ];
-    }
-
-    public function testCommon()
-    {
-        //
     }
 }

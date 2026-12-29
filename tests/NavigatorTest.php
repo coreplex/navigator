@@ -4,14 +4,14 @@ namespace Coreplex\Navigator\Tests;
 
 class NavigatorTest extends BaseTest
 {
-    public function testNavigatorImplementsContract()
+    public function testNavigatorImplementsContract(): void
     {
         $navigator = $this->navigator();
 
         $this->assertInstanceOf('Coreplex\Navigator\Contracts\Navigator', $navigator);
     }
 
-    public function testMenusCanBeRegisteredWithClassesOrArrays()
+    public function testMenusCanBeRegisteredWithClassesOrArrays(): void
     {
         $navigator = $this->navigator();
         $main = $navigator->get('main');
@@ -21,7 +21,7 @@ class NavigatorTest extends BaseTest
         $this->assertInstanceOf('Coreplex\Navigator\Components\Menu', $sidebar);
     }
 
-    public function testAllMethodReturnsAllMenuItems()
+    public function testAllMethodReturnsAllMenuItems(): void
     {
         $navigator = $this->navigator();
         $items = $navigator->all();
@@ -29,7 +29,7 @@ class NavigatorTest extends BaseTest
         $this->assertEquals(3, count($items->all()));
     }
 
-    public function testGetMethodOnlyReturnsRelevantMenuItems()
+    public function testGetMethodOnlyReturnsRelevantMenuItems(): void
     {
         $navigator = $this->navigator();
         $items = $navigator->get('sidebar');
@@ -37,7 +37,7 @@ class NavigatorTest extends BaseTest
         $this->assertEquals(2, count($items->all()));
     }
 
-    public function testFiltersCanBeAddedAfterNavigatorIsInstantiated()
+    public function testFiltersCanBeAddedAfterNavigatorIsInstantiated(): void
     {
         $navigator = $this->navigator();
         $navigator = $navigator->filter('testFilter', 'NewFilter');
@@ -45,22 +45,22 @@ class NavigatorTest extends BaseTest
         $this->assertInstanceOf('Coreplex\Navigator\Contracts\Navigator', $navigator);
     }
 
-    public function testAttributesCanBeAccessDynamicallyFromTheMenuItems()
+    public function testAttributesCanBeAccessDynamicallyFromTheMenuItems(): void
     {
         $navigator = $this->navigator();
         $menu = $navigator->get('sidebar');
         $item = $menu->all()[0];
 
-        $this->assertContains('Dashboard', $item->title);
+        $this->assertStringContainsString('Dashboard', $item->title);
     }
 
-    public function testIsActiveMethod()
+    public function testIsActiveMethod(): void
     {
         $navigator = $this->navigator();
         $menu = $navigator->get('sidebar');
         $items = $menu->all();
 
-        $this->assertInternalType('bool', $items[0]->isActive());
+        $this->assertIsBool($items[0]->isActive());
         $this->assertEquals(true, $items[0]->isActive());
         $this->assertEquals(false, $items[1]->isActive());
     }

@@ -18,7 +18,7 @@
         "coreplex/core": "~0.1"
 	},
 	"require-dev": {
-	  "phpunit/phpunit": "4.8.*"
+		"phpunit/phpunit": "^12.5.22"
 	},
 	"autoload": {
 		"psr-4": {
